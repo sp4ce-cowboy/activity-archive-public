@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Activity Archive: launchd job (part of /Users/you/Local/activity-archive).
+  Keeps macOS activity history forever; read archive.sh in that folder first.
+
+  This file is the source. The installed copy is
+  ~/Library/LaunchAgents/com.example.activity-archive.plist; keep them identical.
+  After editing:
+    cp launchd.plist ~/Library/LaunchAgents/com.example.activity-archive.plist
+    launchctl bootout gui/$(id -u)/com.example.activity-archive
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.example.activity-archive.plist
+
+  Schedule: at every login (RunAtLoad) and daily at 13:00. If the Mac is
+  asleep at 13:00, launchd runs the job when it wakes. Each run catches up on
+  everything since the last one, so missed days do no harm.
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.example.activity-archive</string>
+
+	<!-- The launcher holds Full Disk Access and runs archive.sh (see launcher.c). -->
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/you/Local/activity-archive/bin/activity-archive</string>
+	</array>
+
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>13</integer>
+		<key>Minute</key>
+		<integer>0</integer>
+	</dict>
+
+	<!-- Low priority: it should never be felt. -->
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>LowPriorityIO</key>
+	<true/>
+	<key>Nice</key>
+	<integer>10</integer>
+
+	<!-- archive.sh writes its own log; this only catches crashes and stray output. -->
+	<key>StandardOutPath</key>
+	<string>/Users/you/Local/activity-archive/logs/launchd.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/you/Local/activity-archive/logs/launchd.log</string>
+</dict>
+</plist>

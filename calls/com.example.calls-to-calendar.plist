@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.example.calls-to-calendar</string>
+  <key>ProgramArguments</key><array><string>/usr/bin/python3</string><string>/Users/you/Local/activity-archive/calls/calls_to_calendar.py</string></array>
+  <key>EnvironmentVariables</key><dict>
+    <key>PATH</key><string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>HOME</key><string>/Users/you</string>
+  </dict>
+  <key>StartInterval</key><integer>1800</integer>
+  <key>RunAtLoad</key><true/>
+  <key>ProcessType</key><string>Background</string>
+  <key>StandardOutPath</key><string>/Users/you/Local/activity-archive/logs/calls-calendar-launchd.log</string>
+  <key>StandardErrorPath</key><string>/Users/you/Local/activity-archive/logs/calls-calendar-launchd.log</string>
+</dict>
+</plist>

@@ -1,0 +1,13 @@
+# Only the code and documentation are tracked. The archive itself is personal
+# data: it stays on this Mac (data/) with snapshots in iCloud Drive, never in git.
+/data/
+/logs/
+/STATUS.txt
+/ALERT.txt
+/.lock/
+# The launcher is built locally from launcher.c and holds Full Disk Access.
+/bin/
+.DS_Store
+# Your own settings for the places job (home location).
+/places/config.json
+__pycache__/
