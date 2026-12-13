@@ -17,6 +17,15 @@ into lossless archives you own, survives macOS updates, and tells you when somet
 
 </div>
 
+## At a glance
+
+| | |
+|---|---|
+| **What** | A background job that keeps, forever, the activity history macOS deletes after about 28 days (apps, websites, media, calls, places and more), for the Mac and the iPhone, iPad and Watch that sync to it |
+| **Built with** | zsh, SQLite and launchd, with a small C launcher that holds Full Disk Access; Python and Swift (EventKit, CoreLocation) for the calendar jobs |
+| **My role** | Designer and owner, built with Claude Code |
+| **Status** | Running daily since November 2026 |
+
 ## Why
 
 - **Own your data.** Your devices already keep a detailed record of your days, and delete it a month later. Keep it
@@ -126,6 +135,14 @@ Two small jobs put the archive in front of you: [`calls/`](calls/README.md) adds
 minutes, and [`places/`](places/README.md) adds every place visited, daily, named with Apple's
 [reverse geocoder](https://developer.apple.com/documentation/corelocation/clgeocoder). Both write through
 [EventKit](https://developer.apple.com/documentation/eventkit) or Calendar scripting. Each runs on its own launchd schedule.
+
+## On my resume
+
+**Skills:** zsh and shell scripting · SQLite and SQL · launchd · macOS internals (knowledgeC, Biome, Core Data stores) · C · Python · Swift (EventKit, CoreLocation) · data integration · monitoring and alerting · technical writing
+
+- Built a background archiver for macOS's private activity stores (knowledgeC, Biome streams, call history and Geofency) that merges each day into lossless SQLite archives in Apple's own Core Data schema, so none of the history macOS deletes after 28 days is lost
+- Made it survive OS updates without supervision, adding new columns automatically, setting rebuilt databases aside, logging every macOS build and raising alerts with three weeks of margin before unarchived history expires
+- Kept privileges to a minimum with a compiled C launcher that alone holds Full Disk Access, and kept a daily rolling off-site copy with 14- and 28-day snapshots in iCloud Drive
 
 ## Privacy
 
